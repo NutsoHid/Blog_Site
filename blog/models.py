@@ -16,7 +16,7 @@ class Post(models.Model):
     # enumeration applied here DF, PB means value stored in database
     # Draft, Published means human readable value
     # name of the variable DRAFT, PUBLISHED
-    object = models.Manager() #default manager
+    objects = models.Manager() #default manager
     published = PublishedManager() #published Manager
     class Status(models.TextChoices): 
         DRAFT = "DF","Draft"
