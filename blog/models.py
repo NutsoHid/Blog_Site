@@ -30,10 +30,7 @@ class Post(models.Model):
     created = models.DateTimeField(auto_now_add = True)
     #stores time that the value was created
     updated = models.DateTimeField(auto_now = True)
-    # for faster indexing for future done for publish
-    indexes = [
-        models.Index(fields=["-publish"])
-    ]
+
 
     # one to many relation
     author = models.ForeignKey(
@@ -53,6 +50,10 @@ class Post(models.Model):
     # check constrait title__iexact = meaning caseinsenstive check for PHP name for the constraint as name
     class Meta: 
         ordering = ["-publish"]
+        # for faster indexing for future done for publish
+        indexes = [
+            models.Index(fields=["-publish"])
+        ]
         constraints = [
             models.CheckConstraint(
                 condition = ~models.Q(title__iexact="PHP"),
